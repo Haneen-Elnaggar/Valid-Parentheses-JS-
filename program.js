@@ -1,0 +1,17 @@
+var isValid = function(s) {
+    let stack =[];
+    for(let c of s){
+        if( c === '(' || c === '{' || c === '[') stack.push(c)
+        else if(c === ')'){
+            if(stack.pop() !== '(') return false;
+        }
+        else if(c === ']'){
+            if(stack.pop() !== '[') return false;
+        }
+        else if(c === '}'){
+            if(stack.pop() !== '{') return false;
+        }
+    }
+    if(stack.length>0) return false;
+    return true;
+};
